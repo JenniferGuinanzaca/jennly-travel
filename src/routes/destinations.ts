@@ -87,4 +87,91 @@ router.post('/', async (req, res) => {
   res.status(201).json(data);
 });
 
+router.put('/:id', async (req, res) => {
+ //console.log('PUT destination ID:', id);
+  const id = Number(req.params.id);
+
+  if (!Number.isInteger(id) || id <= 0) {
+    res.status(400).json({ error: 'Invalid destination ID.' });
+    return;
+  }
+
+  const {
+    destination,
+    country,
+    category,
+    visit_date,
+    visited,
+    notes
+  } = req.body;
+
+  if (
+    typeof destination !== 'string' || !destination.trim() ||
+    typeof country !== 'string' || !country.trim() ||
+    typeof category !== 'string' || !category.trim()
+  ) {
+    res.status(400).json({
+      error: 'Destination, country, and category are required.'
+    });
+    return;
+  }
+
+  const { data, error } = await supabase
+    .from('destinations')
+    .update({
+      destination: destination.trim(),
+      country: country.trim(),
+      category: category.trim(),
+      visit_date,
+      visited,
+      notes
+    })
+    .eq('id', id)
+    .select()
+    .maybeSingle();
+
+  if (error) {
+    res.status(500).json({ error: error.message });
+    return;
+  }
+
+  if (!data) {
+    res.status(404).json({ error: 'Destination not found.' });
+    return;
+  }
+
+  res.json(data);
+});
+
+router.delete('/:id', async (req, res) => {
+  const id = Number(req.params.id);
+
+  if (!Number.isInteger(id) || id <= 0) {
+    res.status(400).json({ error: 'Invalid destination ID.' });
+    return;
+  }
+
+  const { data, error } = await supabase
+    .from('destinations')
+    .delete()
+    .eq('id', id)
+    .select()
+    .maybeSingle();
+
+  if (error) {
+    res.status(500).json({ error: error.message });
+    return;
+  }
+
+  if (!data) {
+    res.status(404).json({ error: 'Destination not found.' });
+    return;
+  }
+
+  res.json({
+    message: 'Destination deleted successfully.',
+    data
+  });
+});
+
 export default router;
