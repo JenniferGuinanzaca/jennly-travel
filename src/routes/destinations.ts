@@ -4,9 +4,17 @@ import { supabase } from '../supabaseClient.js';
 const router = Router();
 
 router.get('/', async (req, res) => {
-  const { data, error } = await supabase
+  const country = req.query.country;
+
+  let query = supabase
     .from('destinations')
     .select('*');
+
+   if (typeof country === 'string' && country.trim()) {
+    query = query.eq('country', country.trim());
+  }
+
+  const { data, error } = await query;
 
   if (error) {
     res.status(500).json({ error: error.message });
