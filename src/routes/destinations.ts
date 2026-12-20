@@ -53,6 +53,12 @@ router.get('/:id', async (req, res) => {
 });
 
 router.post('/', async (req, res) => {
+  if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
+    res.status(400).json({
+      error: 'Request body must be a JSON object.'
+    });
+    return;
+  }
   //console.log('POST DESTINATION ROUTE HIT!'); bruh this is so annoying
   const {
     destination,
@@ -62,6 +68,17 @@ router.post('/', async (req, res) => {
     visited,
     notes
   } = req.body;
+
+  if (
+      (visit_date !== undefined && visit_date !== null && typeof visit_date !== 'string') ||
+      (visited !== undefined && typeof visited !== 'boolean') ||
+      (notes !== undefined && notes !== null && typeof notes !== 'string')
+    ){
+      res.status(400).json({
+        error: 'Invalid fields. Check visit_date, visited, and notes.'
+      });
+      return;
+    }
 
   if (
     typeof destination !== 'string' || !destination.trim() ||
@@ -96,6 +113,12 @@ router.post('/', async (req, res) => {
 });
 
 router.put('/:id', async (req, res) => {
+  if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) {
+    res.status(400).json({
+      error: 'Request body must be a JSON object.'
+    });
+    return;
+  }
  //console.log('PUT destination ID:', id);
   const id = Number(req.params.id);
 
@@ -112,6 +135,17 @@ router.put('/:id', async (req, res) => {
     visited,
     notes
   } = req.body;
+
+    if (
+    (visit_date !== undefined && visit_date !== null && typeof visit_date !== 'string') ||
+    (visited !== undefined && typeof visited !== 'boolean') ||
+    (notes !== undefined && notes !== null && typeof notes !== 'string')
+  ) {
+    res.status(400).json({
+      error: 'Invalid fields. Check visit_date, visited, and notes.'
+    });
+    return;
+  }
 
   if (
     typeof destination !== 'string' || !destination.trim() ||
