@@ -44,4 +44,47 @@ router.get('/:id', async (req, res) => {
   res.json(data);
 });
 
+router.post('/', async (req, res) => {
+  //console.log('POST DESTINATION ROUTE HIT!'); bruh this is so annoying
+  const {
+    destination,
+    country,
+    category,
+    visit_date,
+    visited,
+    notes
+  } = req.body;
+
+  if (
+    typeof destination !== 'string' || !destination.trim() ||
+    typeof country !== 'string' || !country.trim() ||
+    typeof category !== 'string' || !category.trim()
+  ) {
+    res.status(400).json({
+      error: 'Destination, country, and category are required.'
+    });
+    return;
+  }
+
+  const { data, error } = await supabase
+    .from('destinations')
+    .insert({
+      destination: destination.trim(),
+      country: country.trim(),
+      category: category.trim(),
+      visit_date,
+      visited,
+      notes
+    })
+    .select()
+    .single();
+
+  if (error) {
+    res.status(500).json({ error: error.message });
+    return;
+  }
+
+  res.status(201).json(data);
+});
+
 export default router;
