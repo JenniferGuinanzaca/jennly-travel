@@ -19,7 +19,6 @@ Jennly is a REST API for managing travel destinations. Built with Express, TypeS
 | `country` | `GET /destinations` | Filters destinations by country | `/destinations?country=Japan` |
 
 ### Destination Request Body
-
 ```json
 {
   "destination": "Osaka",
@@ -30,6 +29,20 @@ Jennly is a REST API for managing travel destinations. Built with Express, TypeS
   "notes": "Try the street food!"
 }
 ```
+## Example Response - POST destination
+```json
+{
+  "id": 1,
+  "destination": "Osaka",
+  "country": "Japan",
+  "category": "City",
+  "visit_date": "2027-04-20",
+  "visited": false,
+  "notes": "Try the street food!",
+  "created_at": "2026-12-20T10:30:00.000Z"
+}
+```
+The API returns the newly created destination, including its automatically generated ID and creation timestamp.
 
 ## Live URL
 - Production Base URL: https://jennly-travel.vercel.app/
