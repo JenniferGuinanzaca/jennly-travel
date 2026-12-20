@@ -32,7 +32,7 @@ Jennly is a REST API for managing travel destinations. Built with Express, TypeS
 ```
 
 ## Live URL
-- Production Base URL:
+- Production Base URL: https://jennly-travel.vercel.app/
 
 ## Running Locally
 Before running Jennly, make sure you have installed:
