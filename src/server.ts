@@ -39,10 +39,10 @@ app.use((err: any, req: express.Request, res: express.Response, next: express.Ne
   });
 });
 
-export default app;
-
 if (!process.env.VERCEL) {
   app.listen(PORT, () => {
     console.log(`Jennly API is running on http://localhost:${PORT}`);
   });
 }
+
+export default app;
